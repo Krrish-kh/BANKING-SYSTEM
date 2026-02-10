@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA BANK - Unified Login Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --dark-blue: #0a58ca;
+            --bg-light: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .login-header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            background: white;
+            position: relative;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 1.5rem;
+            top: 1.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--dark-blue);
+        }
+
+        .bank-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .bank-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .bank-title a:hover {
+            color: var(--primary-blue);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 400;
+        }
+
+        /* Main Container */
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+        }
+
+        /* Secure Login Portal Header */
+        .portal-header {
+            background: #f8f9fa;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .portal-desc {
+            font-size: 0.8rem;
+            color: #6c757d;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Form Sections */
+        .form-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        /* Role Selection */
+        .role-selection {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .role-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            min-width: 100px;
+        }
+
+        .role-options {
+            flex: 1;
+        }
+
+        .form-check {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .role-note {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+            margin-left: 1.5rem;
+        }
+
+        /* Login Form Grid */
+        .login-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 0.375rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ced4da;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+        }
+
+        .otp-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .resend-link {
+            font-size: 0.75rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .resend-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Security Notice */
+        .security-notice {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1rem;
+        }
+
+        .notice-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .notice-list {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin: 0;
+        }
+
+        .notice-list li {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Authentication Flow */
+        .auth-flow {
+            margin-top: 1rem;
+        }
+
+        .auth-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-content {
+            font-size: 0.8rem;
+            color: #555;
+            line-height: 1.5;
+            padding-left: 1.5rem;
+        }
+
+        /* Trust Message */
+        .trust-message {
+            background: #e8f4f8;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1rem;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .trust-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-content {
+            font-size: 0.8rem;
+            color: #555;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Footer */
+        .login-footer {
+            background: #2c2c2c;
+            color: #adb5bd;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-divider {
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .login-form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-selection {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .portal-header,
+            .form-section {
+                padding: 1rem;
+            }
+
+            .back-link {
+                position: static;
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="login-header">
+        <a href="index.html" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+        <h1 class="bank-title"><a href="index.html">NEXA BANK</a></h1>
+        <p class="page-subtitle">Unified Login Page</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="login-container">
+        <div class="login-card">
+            <!-- Secure Login Portal Header -->
+            <div class="portal-header">
+                <h2 class="portal-title">Secure Login Portal</h2>
+                <p class="portal-desc">It aria is login eo eoding ee et praoxtros and-Banking systerns for timhortarore die sectified login flis and lossa, tod ets</p>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="form-section">
+                <div class="role-selection">
+                    <span class="role-label">Role Selection</span>
+                    <div class="role-options">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="role" id="customerRole" value="customer" checked>
+                            <label class="form-check-label" for="customerRole">
+                                Customer
+                            </label>
+                        </div>
+                        <p class="role-note">(Administrator access or regisite and monitored)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-section">
+                <h3 class="section-label">Acgin Form</h3>
+                
+                <div class="login-form-grid">
+                    <div class="form-group">
+                        <label class="form-label">User ID / Admin ID</label>
+                        <input type="text" class="form-control" placeholder="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Connet Fool:</label>
+                        <input type="text" class="form-control" placeholder="Enter registered ID">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">[One-Tlme Password (OTP)]</label>
+                        <input type="text" class="form-control" placeholder="[Enter OTP password]">
+                    </div>
+                </div>
+
+                <div class="otp-section">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="forgotPassword">
+                        <label for="forgotPassword">Forgot Password?</label>
+                    </div>
+                    <a href="#" class="resend-link">Resend One</a>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <h4 class="notice-title">Security Notice</h4>
+                    <ul class="notice-list">
+                        <li>All login cattenmptuodit purposes</li>
+                        <li>Multiple failed attempts may temporarily lock account</li>
+                        <li>Sessions automoricsally other sessions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Authentication Flow -->
+            <div class="form-section">
+                <div class="auth-flow">
+                    <div class="auth-header">
+                        <i class="bi bi-check-circle-fill text-primary"></i>
+                        <span>Authennication Flow (System Logic)</span>
+                    </div>
+                    <div class="auth-content">
+                        1. Geotomer to hris device to logged sudhe lung pecture tritislaasailers dasactions of enitiy andi cui and Pecatont onrat aidentepines, toid ot incavity.
+                    </div>
+                </div>
+
+                <!-- Trust & Compliance Message -->
+                <div class="trust-message">
+                    <h4 class="trust-title">Trust & Compliance Message</h4>
+                    <p class="trust-content">
+                        IR escenpera sict mee lertio to athe lingardould encrypter due andit or Audin in aiy suti'est foo lo aud odhor fitres foutre incavity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        <div class="footer-links">
+            <a href="index.html">Back to Home</a>
+            <span class="footer-divider">|</span>
+            <a href="#">Need help? Contact Support</a>
+            <span class="footer-divider">|</span>
+            <a href="#">Security Center</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Role selection handler
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                console.log('Selected role:', this.value);
+            });
+        });
+
+        // Form validation
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = '#ced4da';
+                }
+            });
+        });
+
+        // Login form submission
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userId = document.querySelector('input[placeholder="Enter your username"]').value;
+                const password = document.querySelector('input[placeholder="[Enter OTP password]"]').value;
+                const role = document.querySelector('input[name="role"]:checked').value;
+                
+                if (!userId || !password) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Simulate login processing
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Verifying...';
+                
+                setTimeout(() => {
+                    // Redirect to customer dashboard
+                    if (role === 'customer') {
+                        window.location.href = 'customer-dashboard.html';
+                    } else {
+                        // For administrator role, you can redirect to admin dashboard
+                        alert('Admin portal coming soon!');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
